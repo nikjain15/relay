@@ -5,3 +5,10 @@ next-env.d.ts
 *.tsbuildinfo
 .env*
 .DS_Store
+
+# Local tooling files, kept out of the repository
+AGENTS.md
+CLAUDE.md
+.claude/
+.cursor/
+.cursorrules

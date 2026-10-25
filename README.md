@@ -117,7 +117,7 @@ writes to a system of record, clears a finding, or loosens a rule.
 Every guard above was **seen failing on a planted violation**: each dependency rule, the outbound scan,
 and the `requiresHuman` assertions, re-run on 2026-10-25. The plants and what failed are listed in
 [`docs/ARCHITECTURE-compliance.md`](docs/ARCHITECTURE-compliance.md#7-what-the-invariants-are-and-how-they-are-enforced);
-the rule is in [`AGENTS.md`](AGENTS.md).
+the rule is in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Everything is data
 
