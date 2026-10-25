@@ -59,7 +59,7 @@ export default function Measurement() {
       <Brief
         name="Measurement"
         icon="chart"
-        says={<>Of {top.toLocaleString()} opportunities surfaced in the pilot week, {FUNNEL[FUNNEL.length - 1].count.toLocaleString()} became approved client actions. The gates below are the invariants, each with its failure count; {g.every((x) => x.fails === 0) ? "none failed." : `${g.filter((x) => x.fails > 0).length} failed.`}</>}
+        says={<>In a synthetic pilot week, of {top.toLocaleString()} opportunities surfaced, {FUNNEL[FUNNEL.length - 1].count.toLocaleString()} became approved client actions. The gates below are the invariants, each with its failure count; {g.every((x) => x.fails === 0) ? "none failed." : `${g.filter((x) => x.fails > 0).length} failed.`}</>}
         note="The funnel is synthetic. The conversion between an insight flagged and an action taken is the figure a pilot establishes, and this screen is built to hold it."
       />
       <div className="grid gap-6 xl:grid-cols-2">

@@ -224,7 +224,7 @@ export function Overview() {
             <li><span className="font-medium text-ink">Never decides eligibility.</span> Eligibility, ranking, the recipient count, the supervisory regime and every consequence are deterministic code.</li>
             <li><span className="font-medium text-ink">Never clears its own findings.</span> An agent detects and drafts; a principal dispositions.</li>
           </ul>
-          Each is enforced by dependency-cruiser and by a test, and each was seen failing on a deliberate violation.
+          Each is enforced by a dependency rule or a test, and each was seen failing on a planted violation.
         </More>
       </Section>
 

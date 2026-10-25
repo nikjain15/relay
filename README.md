@@ -8,9 +8,9 @@
 
 <p align="center">
   <a href="https://github.com/nikjain15/relay/actions/workflows/ci.yml"><img src="https://github.com/nikjain15/relay/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <img src="https://img.shields.io/badge/tests-344%20passing-brightgreen" alt="Tests: 344 passing">
-  <img src="https://img.shields.io/badge/browser%20checks-67%20passing-brightgreen" alt="Browser checks: 67 passing">
-  <img src="https://img.shields.io/badge/WCAG-2.2%20AA-blue" alt="WCAG 2.2 AA">
+  <img src="https://img.shields.io/badge/tests-369%20passing-brightgreen" alt="Tests: 369 passing">
+  <img src="https://img.shields.io/badge/browser%20checks-77%20passing-brightgreen" alt="Browser checks: 77 passing">
+  <img src="https://img.shields.io/badge/contrast-WCAG%202.2%20AA-blue" alt="Contrast: WCAG 2.2 AA">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-view--only-blue" alt="License: view-only"></a>
   <img src="https://img.shields.io/badge/data-synthetic%20only-lightgrey" alt="Data: synthetic only">
 </p>
@@ -21,13 +21,14 @@
 
 ---
 
-**A working prototype of the step after an insight engine.** A wealth manager's AI can flag twenty
-million client opportunities a year; what it cannot do is turn one into a documented, approved,
-client-facing action. Relay is that path, and the agent layer around it: twenty-two agents that read the
-advisor's whole book on a cadence, cite every claim, prepare every action short of the human gate,
-and hand each decision to a person.
+**A working prototype of the step after an insight engine.** A wealth manager's AI can flag far more
+client opportunities than advisors can act on; what it cannot do is turn one into a documented, approved,
+client-facing action. Relay is that path, and the agent layer around it: twenty-two agents, nineteen that read the
+advisor's whole book every morning and three that run on request. They cite every claim, prepare every
+action short of the human gate, and hand each decision to a person.
 
-**Every client, advisor, document and message here is invented.** Instruments, tax mechanics and
+**A prototype on synthetic data, with no users, pilots or production deployment. Every client, advisor,
+document and message here is invented.** Instruments, tax mechanics and
 regulatory constraints are real, so the engines are genuinely exercised. Provenance for every
 composite is in [`docs/PERSONAS.md`](docs/PERSONAS.md).
 
@@ -50,6 +51,10 @@ composite is in [`docs/PERSONAS.md`](docs/PERSONAS.md).
 | **Discovery** | What clients said, in messages, notes and contact summaries | Candidate opportunities cited to the sentence, with a confidence and the documents each would cite |
 | **Options and consequences** | Every shelf product against the household's own rules, applied to a copy of the household | After-tax income, cost over the horizon, access, rate risk, and the morning after, graded |
 | **Meeting prep** | Today's calendar and the client file behind each meeting | A review pack and a briefing for every client meeting |
+| **Onboarding** | Every form on every client file: when it was requested, when it was signed, and the note the team left | Open forms escalated past the household's threshold, and a reminder drafted for each, which a person sends |
+| **Held-away money** | What clients wrote, what the team noted, and the reason path of every opportunity, for money not on the platform | Per household: each held-away signal cited to its record, the amount when one is stated, and the wallet share the file supports |
+| **Book economics** | Every household's size and tier against the contacts, meetings, requests and open tasks on its file | Revenue and hours per household from an illustrative schedule, and the households that are under-served or take hours out of proportion |
+| **Next conversation** | Held-away signals, open opportunities, unsigned forms, overdue tasks and the last contact, per household | Who to call this week, in order, with the reason cited to its record and a draft opener a person says or sends |
 | **Ranking** | Every opportunity on the advisor's book | Today's list: materiality times the advisor's own weight for each kind of signal, capped at the advisor's list size |
 | **Policy reader** | A written supervisory procedure | Candidate rules in the engine's own shape, each cited to its sentence, for a person to add to a desk |
 | **Ask** | The book, the findings, the rules, the sources, today's calendar | An answer to a plain question, with the records it read |
@@ -93,10 +98,10 @@ procedure into candidate rules a person adds.
 **Sources.** Relay reads the tools a practice already runs and replaces none of them: a catalogue of
 23 read-only connectors across CRM (Salesforce, Redtail, Wealthbox, Dynamics, HubSpot, a wirehouse
 workstation), custodian (Schwab, Fidelity, Pershing), portfolio (Orion, Tamarac, Black Diamond),
-planning (eMoney, MoneyGuidePro), archive, e-signature and every channel, each saying which rules it
-unlocks. Vendor names are for demonstration of the integration surface and imply no affiliation. Or
+planning (eMoney, MoneyGuidePro), archive, e-signature and the messaging channels, each saying which
+rules it unlocks. Vendor names are for demonstration of the integration surface and imply no affiliation. Or
 drop a `.csv` or `.xlsx` of households, a message export or a document; it is read in the browser with
-no upload, every row is held to the same validator as a shipped file, and every agent runs over it live.
+no upload, every row is held to the same validator as a shipped file, and the agents run over it live.
 
 Every one of them detects, assembles, drafts and prepares on its own. None of them sends, schedules,
 writes to a system of record, clears a finding, or loosens a rule.
@@ -109,8 +114,10 @@ writes to a system of record, clears a finding, or loosens a rule.
 | **The model never decides.** Eligibility, ranking, the recipient count, the supervisory regime, every rule verdict, the retrieval floor and the refusal are deterministic code | `deterministic-no-model` and its transitive twin |
 | **Nothing clears its own findings.** An agent detects and prepares; a principal dispositions; a person accepts each prepared action | `requiresHuman` in `lib/compliance/engine.ts`; no autonomous disposition or acceptance path exists |
 
-Every guard was **seen failing on a deliberate violation** before being recorded as enforced. That
-rule is in [`AGENTS.md`](AGENTS.md).
+Every guard above was **seen failing on a planted violation**: each dependency rule, the outbound scan,
+and the `requiresHuman` assertions, re-run on 2026-10-25. The plants and what failed are listed in
+[`docs/ARCHITECTURE-compliance.md`](docs/ARCHITECTURE-compliance.md#7-what-the-invariants-are-and-how-they-are-enforced);
+the rule is in [`AGENTS.md`](AGENTS.md).
 
 ## Everything is data
 
@@ -129,8 +136,8 @@ a one-sided supersession chain, a stored valuation for today, a message on an un
 
 ## Evals
 
-The 300-household book under `public/samples/` is also the evaluation corpus. `npm run check` runs every
-agent over it and fails on any finding missed or wrongly raised, any number the engines get differently
+The 300-household book under `public/samples/` is also the evaluation corpus. `npm run check` runs the import
+path, the compliance desks, discovery, research and retrieval over it and fails on any finding missed or wrongly raised, any number the engines get differently
 from the eval's own arithmetic, and any record that is incoherent as data. The expected side in
 [`evals/expected.ts`](evals/expected.ts) imports nothing from the engines: it reads the CSV files with
 its own reader and works out what each agent should find from the rule parameters, the advisor files
@@ -157,7 +164,7 @@ what the eval has caught so far is in [`evals/README.md`](evals/README.md).
 | `lib/simulate/` | The consequence agent: a proposed action applied to a copy of the household and run through every engine |
 | `lib/discovery/` | The discovery agent: extractors over what clients said |
 | `lib/import/` | CSV and XLSX readers, the row mapper, the sample book generator |
-| `lib/connectors/` | Read-only connector catalog (23 connectors across 13 channel kinds) and the coverage model |
+| `lib/connectors/` | Read-only connector catalog (23 connectors across 11 channel kinds) and the coverage model |
 | `lib/proposals/` | Option economics: after-tax income, cost over the horizon, access, rate sensitivity |
 | `lib/ask/` | The Ask engine: intent by words, every figure from the engines, every answer cited |
 | `lib/constraints/`, `lib/ranking/`, `lib/recipients/`, `lib/policy/` | The deterministic engines behind proposals, today's list, the audience count and the draft checks |
@@ -173,10 +180,10 @@ what the eval has caught so far is in [`evals/README.md`](evals/README.md).
 
 ```bash
 npm ci
-npm run check                    # typecheck, lint, import invariants, data check, 344 tests
-npm run eval                     # every agent over the 300-household corpus, against evals/golden.json
+npm run check                    # typecheck, lint, import invariants, data check, 369 tests
+npm run eval                     # the desks, discovery, research and retrieval over the 300-household corpus, against evals/golden.json
 npm run dev                      # http://localhost:3000
-npx next build && npm run e2e    # 67 browser checks at 1440, 1280, 1024, 768 and 390
+npx next build && npm run e2e    # 77 browser checks at 1440, 1280, 1024, 768 and 390
 npm run stress                   # 1,000 clients, 50 advisors, 2,000 messages, 20,000 events, in memory
 ```
 
@@ -203,4 +210,4 @@ request; the Pages deploy runs on `main` behind a green check.
 
 Source-available for viewing and evaluation ([`LICENSE`](LICENSE)). A prototype built to explore a
 product thesis. Synthetic data only, `noindex` on every page, and no affiliation with or endorsement by
-any firm named in its public-source citations.
+any firm named in its public-source citations or its connector catalogue.

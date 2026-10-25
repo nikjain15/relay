@@ -88,7 +88,7 @@ export default function Pipeline() {
           </Section>
         );
       })}
-      <p className="text-meta leading-4 text-ink-2">Score: path in (existing or referral 3, event 2, signal only 1) + fit to the practice (0 to 2) + size (0 to 2).</p>
+      <p className="text-meta leading-4 text-ink-2">Score: path in (existing or referral 3, event 2, signal only 1) + fit to the practice (0 to 2) + size (0 to 2). Firms named under Built from are public sources and imply no affiliation.</p>
     </>
   );
 }

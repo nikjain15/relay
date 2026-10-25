@@ -201,7 +201,7 @@ export default async function HouseholdPage({ params }: { params: Promise<{ id: 
           ))}
         </ul>
         <p className="mt-1 text-meta leading-4 text-ink-2">
-          Invented name and figures inside published ranges. <Link className="underline" href="/personas">Who&apos;s who</Link>
+          Invented name and figures inside published ranges; firms named are public sources and imply no affiliation. <Link className="underline" href="/personas">Who&apos;s who</Link>
         </p>
       </Section>
       {wallet && call && (

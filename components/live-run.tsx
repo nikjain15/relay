@@ -1,6 +1,6 @@
 "use client";
 
-// A live run: every agent, over the whole book, in this browser, with the
+// A live run: the compliance desks, research, retrieval and discovery, over the whole book, in this browser, with the
 // work visible as it happens.
 //
 // The computation is real and the clock is real: each step reports the
@@ -126,7 +126,7 @@ export function LiveRun({ clients, documents, opportunities, onDone }: { clients
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <button type="button" className={btnPrimary} disabled={running || clients.length === 0} onClick={run}>
           <Icon name="agent" size={16} className="mr-1.5" />
-          {running ? "Running" : summary ? "Run every agent again" : "Run every agent now"}
+          {running ? "Running" : summary ? "Run the agents again" : "Run the agents now"}
         </button>
         {running && <button type="button" className={btn} onClick={() => { cancelled.current = true; }}>Stop</button>}
         <span className="text-meta text-ink-3">{clients.length} households, {clients.reduce((n, c) => n + (c.messages?.length ?? 0), 0)} messages, {opportunities.length} opportunities, {documents.length} documents in the book.</span>

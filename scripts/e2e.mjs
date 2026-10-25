@@ -359,16 +359,16 @@ try {
   await page.locator('input[type="file"]').setInputFiles([join(ROOT, "public/samples/clients.csv"), join(ROOT, "public/samples/messages.csv"), join(ROOT, "public/samples/research-note.md")]);
   // Files are read one after another; wait for the last one's row before reading the table.
   await page.getByRole("cell", { name: /messages\.csv/ }).waitFor({ timeout: 15000 });
-  await page.getByText("Run every agent now").waitFor();
+  await page.getByText("Run the agents now").waitFor();
   const connected = await page.locator("main").innerText();
   const sampleRows = readFileSync(join(ROOT, "public/samples/clients.csv"), "utf8").trim().split("\n").length - 1;
   const messageRows = readFileSync(join(ROOT, "public/samples/messages.csv"), "utf8").trim().split("\n").length - 1;
   const flat = connected.replace(/\s+/g, " ");
   check(`connect data: ${sampleRows} spreadsheet rows, ${messageRows} messages and a document are read in the browser and every row passes the validator`, new RegExp(`clients\\.csv clients ${sampleRows} ${sampleRows} 0`).test(flat) && new RegExp(`messages\\.csv messages ${messageRows} ${messageRows} 0`).test(flat) && /research-note\.md/.test(connected));
-  await page.getByRole("button", { name: /Run every agent now/ }).click();
+  await page.getByRole("button", { name: /Run the agents now/ }).click();
   await page.getByText(/Done in [\d.]+ seconds of compute/).waitFor({ timeout: 60000 });
   const ran = await page.locator("main").innerText();
-  check("live run: every agent runs over the connected book with real timings and visible counts", /Compliance agents swept/.test(ran) && /Research agent briefed/.test(ran) && /Retrieval cited/.test(ran) && /Discovery read/.test(ran) && /ms\./.test(ran));
+  check("live run: the desks, research, retrieval and discovery run over the connected book with real timings and visible counts", /Compliance agents swept/.test(ran) && /Research agent briefed/.test(ran) && /Retrieval cited/.test(ran) && /Discovery read/.test(ran) && /ms\./.test(ran));
   const xlsxOk = await page.evaluate(() => typeof DecompressionStream !== "undefined");
   check("connect data: the browser can inflate an .xlsx with no library (DecompressionStream present)", xlsxOk);
   await page.goto(`${BASE}/compliance`);

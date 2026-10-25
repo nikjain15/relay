@@ -15,23 +15,23 @@ const candidates = Object.values(G.discovery).reduce((s, r) => s + r.found, 0);
 export default function Impact() {
   return (
     <>
-      <PageTitle icon="trend" title="Impact" sub="What changes for an advisor, a supervisor and a firm when the step after the insight is automated up to the human gate. Sized to what was measured." />
+      <PageTitle icon="trend" title="Impact" sub="What would change for an advisor, a supervisor and a firm when the step after the insight is automated up to the human gate. A prototype on synthetic data: sized only to what was measured." />
       <AboutNav />
       <Takeaways
         items={[
-          <>An insight engine can flag millions of opportunities a year. The hours and the risk sit in the step after: evidence, options, note, audience, regime, disposition, follow-up. Relay is that step.</>,
-          <>On a 300-household book the agents raise every finding the expected side raises and none it does not, brief every household, and find what clients said, each cited.</>,
+          <>An insight engine can flag far more opportunities than advisors can act on. The hours and the risk sit in the step after: evidence, options, note, audience, regime, disposition, follow-up. Relay is that step.</>,
+          <>On a synthetic 300-household book the compliance desks raise every finding the expected side raises and none it does not, brief every household, and find what clients said, each cited.</>,
           <>It fits what is already there: read-only over {CATALOG.length} tools and channels a practice already runs. The advisor keeps sending from their own mail.</>,
         ]}
       />
 
       <Section title="The problem it is built for">
         <p className="max-w-3xl text-lead leading-relaxed text-ink">
-          A wealth manager&apos;s insight engine can flag tens of millions of client opportunities a year. What it cannot do is turn one into a documented, approved, client-facing action: the evidence read, the options compared, the note composed, the audience counted, the supervisory regime decided, the finding dispositioned, the follow-up owned. That step is where the hours go and where the risk sits. Relay does everything up to the gate and hands the decision to a person.
+          A wealth manager&apos;s insight engine can flag far more client opportunities than its advisors can act on. What it cannot do is turn one into a documented, approved, client-facing action: the evidence read, the options compared, the note composed, the audience counted, the supervisory regime decided, the finding dispositioned, the follow-up owned. That step is where the hours go and where the risk sits. Relay does everything up to the gate and hands the decision to a person.
         </p>
       </Section>
 
-      <Section title="Measured on a 300-household book, in the browser">
+      <Section title="Measured on a synthetic 300-household book, in the browser">
         <StatRow
           items={[
             { value: G.corpus.households, label: `Households read, ${G.corpus.messages} captured messages`, icon: "people" },

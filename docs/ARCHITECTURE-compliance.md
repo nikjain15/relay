@@ -344,6 +344,30 @@ below its confidence floor and in front of a person.
 | Every table scrolls itself, not the page | `tests/invariants/responsive` | Yes |
 | A stored trend never carries a day 0 | `validate()` | Yes, a planted day 0 snapshot |
 | The proposer cannot loosen a rule | `guard()` and `tests/unit/compliance-deeper` | Yes, the guard replaced with `return true` |
+| Nothing clears its own findings | `requiresHuman` in `lib/compliance/engine.ts`, asserted in `tests/unit/compliance` | Yes, see below |
+
+**Re-run on 2026-10-25, at `main` 9c55b43.** Each plant was one line appended to one file, the guard
+run, and the file restored with `git checkout`. Every plant failed its guard:
+
+| Plant | Guard run | What failed |
+|---|---|---|
+| `import "node:https"` in `lib/actions.ts` | `npm run invariant:imports` | `no-outbound-transport` |
+| A `fetch("https://x.example")` in `lib/actions.ts` | `tests/invariants/no-outbound-path` | the source scan |
+| `import "openai"` in `lib/ranking/rank.ts` | `npm run invariant:imports` | `deterministic-no-model` and `deterministic-no-model-transitive` |
+| `import "openai"` in `lib/format.ts`, reached from deterministic modules | `npm run invariant:imports` | `deterministic-no-model-transitive` |
+| `import "@/lib/profile"` in `lib/constraints/evaluate.ts` | `npm run invariant:imports` | `personalization-cannot-widen` and its transitive twin |
+| `import "@/lib/profile"` in `lib/format.ts` | `npm run invariant:imports` | `personalization-cannot-widen-transitive` |
+| `import "node:https"` in `lib/connectors/coverage.ts` | `npm run invariant:imports` | `connectors-are-read-only` and `no-outbound-transport` |
+| `import "@/lib/compliance/engine"` in `lib/connectors/coverage.ts` | `npm run invariant:imports` | `connectors-decide-nothing` |
+| `requiresHuman` forced to `false` for a fired or uncertain verdict | `tests/unit/compliance` | two engine tests |
+| `requiresHuman` forced to `false` for a rule that cannot evaluate | `tests/unit/compliance` | one engine test |
+| A palette class and a hex colour in `components/ui.tsx` | `tests/invariants/design-tokens` | the token scan |
+| A client id literal in `lib/format.ts` | `tests/invariants/no-client-data-in-code` | the id scan |
+
+The source-scan guards (outbound, design tokens, client data, responsive, base path, one view) also
+carry a planted-violation test of their own that runs in every `npm run check`. The
+`connect-src 'self'` policy is proved in the browser by `npm run e2e`, which asserts a request to another
+host is blocked.
 
 ## 8. Production mapping
 

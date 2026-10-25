@@ -141,7 +141,7 @@ export function SourcesView() {
           {book.clients.length} households are in the book{imported.length ? `, ${imported.length} of them from your own files` : ""}.
         </>}
         points={points}
-        next={gaps.length ? { label: `Close the ${CHANNEL_LABEL[gaps[0].channel].toLowerCase()} gap`, href: `#channel-${gaps[0].channel}` } : { label: "Run every agent over the book", href: "#run" }}
+        next={gaps.length ? { label: `Close the ${CHANNEL_LABEL[gaps[0].channel].toLowerCase()} gap`, href: `#channel-${gaps[0].channel}` } : { label: "Run the agents over the book", href: "#run" }}
         steps={[
           { icon: "eye", who: "advisor", title: "Read what you attested to using", detail: `${inUse.length} channels, with your notes on each.` },
           { icon: "link", who: "agent", title: "Compared it with what is connected and healthy", detail: `${connectedCount} connected; a degraded source counts as uncaptured for the period it failed.` },
@@ -269,7 +269,7 @@ export function SourcesView() {
         </div>
       </Section>
 
-      <Section title="Run every agent over the book">
+      <Section title="Run the compliance desks, research, retrieval and discovery over the book">
         <div id="run" className="scroll-mt-20">
           {book.clients.length === 0 ? <Banner tone="caution" title="Nothing to run over">Connect a file or generate a book first.</Banner> : <LiveRun clients={book.clients} documents={book.documents} opportunities={book.opportunities} />}
         </div>

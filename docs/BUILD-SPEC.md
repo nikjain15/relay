@@ -222,7 +222,7 @@ Aligned to `00-BRIEF.md` §7, twelve minutes.
 
 | Beat | Minutes | Where | What happens | The line |
 |---|---|---|---|---|
-| 1 | 2 | (talk) | Celent award, 20M+ opportunities, 90% of teams, preparation time saved. No ratio | "What share of those became a documented, approved client action?" |
+| 1 | 2 | (talk) | The insight engine's published figures, each cited to its public source when stated. No ratio | "What share of those became a documented, approved client action?" |
 | 2 | 4 | `/triage` then `/evidence/opp-renner-property` then `/household/hh-renner` then `.../proposal` | External-event row, reason path, cited passage, advice state gaps, bounded candidates | "The explanation is the object the system decided with." |
 | 3 | 1 | `.../proposal` and `/evidence/opp-pell-market` | A rejected candidate with the failing constraint named; an evidence refusal | "Refusal is a feature." |
 | 4 | 1 | `/communications` | The draft's own household (Renner, 2 persons) plus "Select 12 two-person households": 13 households, 26 persons, the regime flips; toggling the second advisor's sends adds 6 in-window persons and ignores 3 older ones | "It counts people, firm-wide, not households." |

@@ -1,7 +1,7 @@
 # Evals
 
-The 300-household book under [`public/samples/`](../public/samples/) is the evaluation corpus. Every
-agent runs over it in `npm run check`, and the run fails on any finding missed, any finding raised
+The 300-household book under [`public/samples/`](../public/samples/) is the evaluation corpus. The import
+path, the compliance desks, discovery, research and retrieval run over it in `npm run check`, and the run fails on any finding missed, any finding raised
 that should not have been, any number the engines get differently from the eval's own arithmetic, and
 any record that is incoherent as data.
 

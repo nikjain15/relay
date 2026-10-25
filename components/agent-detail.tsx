@@ -124,7 +124,7 @@ export function AgentDetail({ agentId }: { agentId: string }) {
       </div>
 
       <Section title={`Rules this desk watches (${rules.length})`}>
-        <p className="mb-3 max-w-2xl text-body text-ink-2">Each rule is data: a stated condition over facts computed from the book, the settings a layer may tighten, what the desk prepares when it fires, and the text it is built on with where that text stands in law today.</p>
+        <p className="mb-3 max-w-2xl text-body text-ink-2">Each rule is data: a stated condition over facts computed from the book, the settings a layer may tighten, what the desk prepares when it fires, and the text it is built on with where that text stands in law today. Connector names are for demonstration and imply no affiliation.</p>
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           {rules.map((r) => {
             const gone = r.requires.filter((x) => !connected.includes(x));
