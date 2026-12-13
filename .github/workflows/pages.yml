@@ -32,6 +32,11 @@ jobs:
         env:
           RELAY_EXPORT: "1"
           RELAY_BASE_PATH: /${{ github.event.repository.name }}
+      - name: Put the advisor demo at the site root; keep the prototype Overview at /original/
+        run: |
+          mkdir -p out/original
+          mv out/index.html out/original/index.html
+          cp docs/mockups/relay-advisor.html out/index.html
       - name: Add the walkthrough mockup and skip Jekyll
         run: |
           mkdir -p out/walkthrough
