@@ -161,9 +161,14 @@ a{color:#2A7A60}a:hover{color:#1F5F4A}
 </sc-if>
 <button onClick="{{ talk }}" aria-label="Talk to Relay" style="width: 72px; height: 72px; border-radius: 99px; border: 0; background: #2A7A60; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px #E1F0E9"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg></button>
 <div style="font-size: 13px; color: #55605A">Tap and talk</div>
+<div style="width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
+<sc-for list="{{ suggest }}" as="q" hint-placeholder-count="3">
+<button onClick="{{ q.ask }}" style="min-height: 44px; padding: 0 14px; border-radius: 99px; border: 1px solid #8A877C; background: #FFFFFF; color: #14201B; font-size: 14px; font-weight: 500; text-align: left">{{ q.q }}</button>
+</sc-for>
+</div>
 <div style="width: 100%; display: flex; gap: 8px">
 <label for="ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Type to Relay</label>
-<input id="ask" type="text" value="{{ text }}" onChange="{{ onType }}" onKeyDown="{{ onKey }}" placeholder="or type a question" style="flex: 1; min-width: 0; min-height: 46px; box-sizing: border-box; padding: 0 14px; border-radius: 99px; border: 1px solid #8A877C; background: #FFFFFF; font-size: 15px; color: #14201B">
+<input id="ask" type="text" value="{{ text }}" onChange="{{ onType }}" onKeyDown="{{ onKey }}" placeholder="or type your own question" style="flex: 1; min-width: 0; min-height: 46px; box-sizing: border-box; padding: 0 14px; border-radius: 99px; border: 1px solid #8A877C; background: #FFFFFF; font-size: 15px; color: #14201B">
 <button onClick="{{ send }}" aria-label="Send" style="flex: 0 0 46px; min-height: 46px; border-radius: 99px; border: 0; background: #14201B; color: #FFFFFF; font-size: 18px">&#8594;</button>
 </div>
 </div>
@@ -551,8 +556,8 @@ flushVoice() {
 const p = this.pending; this.pending = null; this.stopVoice();
 if (p) this.setState({ v: null, chat: p.posted ? p.base.concat([p.user, p.reply]) : p.base });
 }
-runVoice(listen) {
-const typed = (this.state.text || '').trim();
+runVoice(listen, forced) {
+const typed = (forced || this.state.text || '').trim();
 if (!listen && !typed) return;
 this.flushVoice();
 try { window.speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch (e) {}
@@ -663,6 +668,7 @@ hasDayNote: !calOn, dayNote: 'Your calendar is not connected, so your meetings a
 prev: () => this.goMoment(Math.max(0, s.m - 1)), fwd: () => this.goMoment(Math.min(M.length - 1, s.m + 1)),
 showWork: s.work && !cur.blocked && !cur.gated, workLabel: s.work ? 'Hide steps' : 'How I did this', toggleWork: () => this.setState({ work: !s.work }),
 text: s.text, onType: (e) => this.setState({ text: e.target.value }), onKey: (e) => { if (e.key === 'Enter' && !(e.nativeEvent && e.nativeEvent.isComposing)) this.runVoice(false); },
+suggest: [raw.q, 'Who should I call this week?', 'What does Jordan have?', 'What is left for tomorrow?'].filter((q, i, a) => a.indexOf(q) === i).slice(0, 3).map((q) => ({ q: q, ask: () => this.runVoice(false, q) })),
 talk: () => this.runVoice(true), send: () => this.runVoice(false), heard: s.heard,
 vOn: !!v, vListen: v === 'listen', vHeard: v === 'heard' || v === 'work' || v === 'answer', vWork: v === 'work', vAnswer: v === 'answer', spoken: canSpeak ? 'spoken aloud' : 'answer',
 vClose: () => { this.flushVoice(); },
