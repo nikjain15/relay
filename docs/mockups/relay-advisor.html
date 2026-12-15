@@ -275,6 +275,67 @@ a{color:#2A7A60}a:hover{color:#1F5F4A}
 </div>
 </sc-if>
 
+<sc-if value="{{ isStats }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column">
+<h1 style="margin: 0 0 12px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 28px">Your practice</h1>
+<div style="display: flex; align-items: flex-start; gap: 10px">
+<div aria-hidden="true" style="flex: 0 0 32px; height: 32px; border-radius: 99px; background: #1F4E79; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Newsreader', Georgia, serif; font-size: 17px">R</div>
+<div style="flex: 1; min-width: 0; background: #FFFFFF; border: 1px solid #DDD9CC; border-radius: 4px 16px 16px 16px; padding: 14px 16px; font-size: 16px; line-height: 1.5">{{ statsSay }}</div>
+</div>
+<h2 style="margin: 28px 0 10px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px">Today, so far</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ stToday }}" as="t" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border: 1px solid #DDD9CC; border-radius: 12px; padding: 12px 14px"><div style="font-family: 'Newsreader', Georgia, serif; font-size: 24px; font-weight: 500">{{ t.n }}</div><div style="font-size: 13px; line-height: 1.4; color: #55605A">{{ t.l }}</div></div>
+</sc-for>
+</div>
+<h2 style="margin: 28px 0 10px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px">Your book</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ stBook }}" as="t" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border: 1px solid #DDD9CC; border-radius: 12px; padding: 12px 14px"><div style="font-family: 'Newsreader', Georgia, serif; font-size: 24px; font-weight: 500">{{ t.n }}</div><div style="font-size: 13px; line-height: 1.4; color: #55605A">{{ t.l }}</div></div>
+</sc-for>
+</div>
+<h2 style="margin: 28px 0 10px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px">Households with something open</h2>
+<sc-for list="{{ stHouse }}" as="r" hint-placeholder-count="7">
+<button onClick="{{ r.ask }}" style="width: 100%; min-height: 64px; padding: 12px 0; border: 0; border-top: 1px solid #E2DED2; background: none; display: flex; align-items: flex-start; gap: 12px; text-align: left; color: #14201B">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><div style="font-size: 16px; font-weight: 600">{{ r.name }}</div><div style="font-size: 14px; line-height: 1.45; color: #55605A">{{ r.status }}</div></div>
+<div style="flex: 0 0 auto; margin-top: 2px; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 6px; background: {{r.chipBg}}; color: {{r.chipFg}}">{{ r.chip }}</div>
+</button>
+</sc-for>
+<div style="font-size: 13px; color: #55605A; padding-top: 8px">Tap a household and I’ll tell you more.</div>
+<h2 style="margin: 28px 0 10px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px">How long things have waited</h2>
+<div style="background: #FFFFFF; border: 1px solid #DDD9CC; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ stWait }}" as="b" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 1.35"><div>{{ b.l }}</div><div style="font-weight: 600; white-space: nowrap">{{ b.v }}</div></div><div aria-hidden="true" style="height: 8px; border-radius: 99px; background: #ECEAE2"><div style="height: 8px; border-radius: 99px; background: #B4690E; width: {{ b.w }}"></div></div><div style="font-size: 13px; line-height: 1.4; color: #55605A">{{ b.note }}</div></div>
+</sc-for>
+</div>
+<h2 style="margin: 28px 0 10px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px">Money held elsewhere</h2>
+<div style="background: #FFFFFF; border: 1px solid #DDD9CC; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ stAway }}" as="b" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 1.35"><div>{{ b.l }}</div><div style="font-weight: 600; white-space: nowrap">{{ b.v }}</div></div><div aria-hidden="true" style="height: 8px; border-radius: 99px; background: #ECEAE2"><div style="height: 8px; border-radius: 99px; background: #1F4E79; width: {{ b.w }}"></div></div><div style="font-size: 13px; line-height: 1.4; color: #55605A">{{ b.note }}</div></div>
+</sc-for>
+</div>
+<h2 style="margin: 28px 0 10px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px">Prospects</h2>
+<div style="background: #FFFFFF; border: 1px solid #DDD9CC; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ stPros }}" as="b" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 1.35"><div>{{ b.l }}</div><div style="font-weight: 600; white-space: nowrap">{{ b.v }}</div></div><div aria-hidden="true" style="height: 8px; border-radius: 99px; background: #ECEAE2"><div style="height: 8px; border-radius: 99px; background: #2A7A60; width: {{ b.w }}"></div></div><div style="font-size: 13px; line-height: 1.4; color: #55605A">{{ b.note }}</div></div>
+</sc-for>
+</div>
+<h2 style="margin: 28px 0 10px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px">Too much in one holding</h2>
+<div style="background: #FFFFFF; border: 1px solid #DDD9CC; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ stConc }}" as="b" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 1.35"><div>{{ b.l }}</div><div style="font-weight: 600; white-space: nowrap">{{ b.v }}</div></div><div aria-hidden="true" style="height: 8px; border-radius: 99px; background: #ECEAE2"><div style="height: 8px; border-radius: 99px; background: #B4690E; width: {{ b.w }}"></div></div><div style="font-size: 13px; line-height: 1.4; color: #55605A">{{ b.note }}</div></div>
+</sc-for>
+</div>
+<h2 style="margin: 28px 0 10px; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px">Paperwork and your team</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ stOps }}" as="t" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border: 1px solid #DDD9CC; border-radius: 12px; padding: 12px 14px"><div style="font-family: 'Newsreader', Georgia, serif; font-size: 24px; font-weight: 500">{{ t.n }}</div><div style="font-size: 13px; line-height: 1.4; color: #55605A">{{ t.l }}</div></div>
+</sc-for>
+</div>
+<div style="font-size: 13px; line-height: 1.5; color: #55605A; padding-top: 16px">Sample data for one advisor on one day. Likelihoods are my rough read, not a forecast.</div>
+</div>
+</sc-if>
+
 <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 36px">
 <section style="display: flex; flex-direction: column; gap: 4px">
@@ -443,6 +504,22 @@ done: [
 'Day closed. Have a good evening, Margaret.'
 ]
 },
+sug: [
+['What meetings do I have today?', 'What forms are overdue?'],
+['What about the Renner rollover?', 'How much does Renner hold elsewhere?'],
+['What about the Renner rollover?', 'What meetings do I have today?'],
+['What does Jordan have?', 'Should I ask Renner for a referral?'],
+['Who can pause the wire?', 'Is there a trusted contact?'],
+['Is there a trusted contact?', 'What meetings do I have today?'],
+['Tell me about Alcott.', 'What forms are overdue?'],
+['Where is Brandvold\u2019s transfer?', 'Who should I call this week?'],
+['What does Jordan have?', 'Who should I call this week?'],
+['What about tax on the sale?', 'Can you guarantee the plan works?'],
+['What does Jordan have?', 'Tell me about Thornbury.'],
+['Any other prospects?', 'Tell me about Dana Whitlock.'],
+['Any other prospects?', 'Should I ask Renner for a referral?'],
+['What does Jordan have?', 'Tell me about Thornbury.']
+],
 says: {
 w1: 'For your 3:30. One inherited stock is 38% of the portfolio, so here\u2019s a plan to bring it down.',
 w2: 'For tomorrow at 10:00. The business can\u2019t easily be sold, so the conversation is about building around it.',
@@ -475,7 +552,7 @@ tools: [
 }; }
 constructor() { super(); this.state = { tab: 'home', m: 0, done: {}, loading: false, ls: 0, work: false, v: null, text: '', heard: '', open: null, acted: {}, asked: {}, visited: {}, rowWork: false, chat: [], alert: false, ans: '', ansAgent: 'Relay', on: {}, trust: { prep: 2, join: 1, notes: 1 } }; this.timers = []; this.vTimers = []; }
 icons() { return {
-home: 'M3 11l9-8 9 8M5 10v10h14V10', day: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', work: 'M4 6l2 2 3-4M4 14l2 2 3-4M12 7h8M12 15h8', grow: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+home: 'M3 11l9-8 9 8M5 10v10h14V10', day: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', work: 'M4 6l2 2 3-4M4 14l2 2 3-4M12 7h8M12 15h8', grow: 'M3 17l6-6 4 4 8-8M15 7h6v6', stats: 'M4 20V10M10 20V4M16 20v-7M2 20h20',
 sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5',
 prep: 'M8 4h8v3H8zM6 5H5v16h14V5h-1M9 12h6M9 16h6', mic: 'M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3', pen: 'M4 20l4-1L20 7l-3-3L5 16zM14 6l3 3',
 shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', move: 'M4 8h14l-3-3M20 16H6l3 3', check: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6',
@@ -521,7 +598,10 @@ const live = !!M[s.m].live && !d(s.m);
 const bank = [
 { w: 100, k: ['guarantee', 'guaranteed', 'guarantees', 'promise'], agent: 'Relay', a: 'I can’t promise returns or outcomes. I can show what a plan does and the risks that come with it.' },
 { w: 100, k: ['tax', 'taxes'], agent: 'Relay', a: 'That’s one for their tax advisor. I can pull together the details they’ll need once you approve.' },
+{ w: 50, k: ['who can pause', 'who pauses', 'who can place'], agent: 'Client protection', a: 'Only compliance can pause a payment. You send the request, they decide, and the pause is temporary while they look into it.' },
+{ w: 50, k: ['trusted contact'], agent: 'Client protection', a: d(5) ? 'Ruth named her daughter on the call. The trusted-contact form is ready for Ruth to sign.' : 'There is no trusted contact on file for Ruth yet. The form is ready for your 11:30 call.' },
 { n: ['renner'], k: [], agent: 'Meeting prep', a: s.m > 2 || d(2) ? 'Renner: the quarterly call was at 9:30. They’ll sign the rollover form this week and want the annual review in person in January. They hold 1.8 million dollars at other firms.' : 'Renner: quarterly call at 9:30. A rollover form to get signed, an annual review to book, and 1.8 million dollars held at other firms.' },
+{ n: ['renner'], k: ['elsewhere', 'hold', 'holds'], agent: 'Growth', a: 'Renner holds 1.8 million dollars at other firms. That includes a 620 thousand dollar old 401(k), which is being rolled over.' },
 { n: ['renner'], k: ['rollover', '401k', '401'], agent: 'Follow-up', a: d(3) ? 'Jordan resent the form for e-signature after you approved it. Renner said they’ll sign this week.' : M[3].a },
 { n: ['renner'], k: ['ready', 'prep', 'prepare', 'quarterly'], agent: 'Meeting prep', a: M[1].a },
 { n: ['okafor', 'ruth', 'lind'], k: ['wire', 'nephew', 'compliance', 'pause', 'paused'], agent: 'Client protection', a: d(5) ? 'Ruth told you she never asked for the wire. Your call notes are with compliance, and I’ll tell you as soon as they decide.' : d(4) ? 'The request to pause the 48 thousand dollar wire is with compliance. Your call with Ruth is at 11:30, and the notes are ready.' : M[4].a },
@@ -589,7 +669,7 @@ const rowIc = { w1: 'pie', w2: 'pie', w3: 'chat', w4: 'move', w5: 'move', w6: 'd
 const toolIc = { email: 'mail', crm: 'user', meet: 'video', docs: 'doc', cal: 'day', msg: 'chat' };
 const track = (n, active, approved) => [0, 1, 2, 3].map((i) => ({ bg: approved ? '#1F9D6B' : i < n || (active && i === n) ? '#1F4E79' : '#CFCDC2', anim: active && i === n ? 'pulse 1.2s ease-in-out infinite' : 'none' }));
 const words = ['reading', 'checking', 'drafting'];
-const tabs = [['home', 'Home'], ['day', 'Day'], ['work', 'Work'], ['grow', 'Grow']].map((t) => {
+const tabs = [['home', 'Home'], ['day', 'Day'], ['work', 'Work'], ['grow', 'Grow'], ['stats', 'Practice']].map((t) => {
 const on = s.tab === t[0];
 return { label: t[1], icon: IC[t[0]], cur: on ? 'page' : 'false', fg: on ? '#FFFFFF' : '#CFDDEE', bd: on ? '#F0CE7A' : '#1F4E79', pick: go(t[0]) };
 });
@@ -634,6 +714,24 @@ return { icon: IC[rowIc[r.id] || rowIc[r.id.charAt(0)]], tileBg: acted ? '#E2F1E
 agentLine: (pos ? pos + ' \u00b7 ' : '') + r.agent + ' agent \u00b7 ' + (acted ? 'approved by you' : r.live ? r.at : r.stateText ? 'done' : 'ready for you'), track: track(r.live ? r.n : 3, !!r.live, acted),
 toggle: () => this.setState({ open: open ? null : r.id, rowWork: false }), act: () => this.setState({ acted: Object.assign({}, s.acted, { [r.id]: true }), done: r.moment !== undefined ? Object.assign({}, s.done, { [r.moment]: true }) : s.done }) };
 });
+const dn = (i) => !!s.done[i];
+const pct = (n, max) => Math.round(100 * n / max) + '%';
+const askAbout = (q) => () => { this.setState({ tab: 'home', open: null }); this.runVoice(false, q); };
+const workReady = SEED.work.filter(visible).map(late).filter((r) => r.btn && !isActed(r)).length;
+const growReadyN = SEED.grow.filter(visible).map(late).filter((r) => r.btn && !isActed(r)).length;
+const withJordan = SEED.work.filter(visible).filter((r) => r.id.charAt(0) === 't').length;
+const approvals = M.filter((x, i) => s.done[i] && x.wrapDone).length + Object.keys(s.acted).filter((k) => s.acted[k] && k !== 'w5').length;
+const chip = (kind) => (kind === 'you' ? { chip: 'Needs you', chipBg: '#FDF1DC', chipFg: '#5C3305' } : kind === 'go' ? { chip: 'In progress', chipBg: '#E1F0E9', chipFg: '#1F5F4A' } : { chip: 'Handled today', chipBg: '#E2F1E7', chipFg: '#17522F' });
+const house = [
+['Renner', dn(3) ? 'Rollover form resent for signature. Annual review being booked by Jordan.' : 'Rollover form unsigned for 34 days. Annual review to book. $1.8M held elsewhere.', dn(3) ? 'go' : 'you'],
+['Okafor-Lind', dn(5) ? 'Wire request and your call notes are with compliance.' : dn(4) ? 'Wire request is with compliance. Your call with Ruth is at 11:30.' : 'A $48,000 wire looks wrong. The request to compliance is waiting for you.', dn(4) ? 'go' : 'you'],
+['Abernathy', dn(10) ? 'Agreed to sell a third each January. Jordan is preparing the first sale for your approval.' : '38% of the portfolio is one inherited stock. You meet at 3:30.', dn(10) ? 'go' : 'you'],
+['Thornbury', 'The family business is 77.1% of their net worth. You meet tomorrow at 10:00.', s.acted.w2 ? 'done' : 'you'],
+['Brandvold', (dn(8) ? 'Pension choice due January 31, check-in on January 15. ' : 'Pension choice due January 31. You meet at 2:00. ') + 'The $2.3M account transfer is 13 days late.', 'go'],
+['Alcott', dn(6) ? '$7,500 a month approved and ready for you to submit. $1.2M held elsewhere.' : '$7,500 a month has waited for approval since Nov 20. $1.2M held elsewhere.', dn(6) ? 'done' : 'you'],
+['Vasquez-Hale', (s.acted.w3 ? 'Reply approved. ' : 'A question has waited 12 days. ') + 'Our records show $41,200 still to withdraw by December 31.', s.acted.w3 ? 'done' : 'you']
+].map((h) => Object.assign({ name: h[0], status: h[1], ask: askAbout('Tell me about ' + h[0] + '.') }, chip(h[2])));
+const needYou = house.filter((h) => h.chip === 'Needs you').length;
 const tools = SEED.tools.map((t) => {
 const on = s.on[t[0]] === undefined ? t[3] : s.on[t[0]];
 return { icon: IC[toolIc[t[0]]], tileBg: on ? '#E1F0E9' : '#ECEAE2', tileFg: on ? '#2A7A60' : '#55605A', on: on, aria: t[1] + (on ? ', connected. Tap to disconnect' : ', not connected. Tap to connect'), name: t[1], unlocks: t[2], btn: on ? 'Connected' : 'Connect', bg: on ? '#FFFFFF' : '#2A7A60', fg: on ? '#17522F' : '#FFFFFF', bd: on ? '#9CCBAE' : '#2A7A60', toggle: () => this.setState({ on: Object.assign({}, s.on, { [t[0]]: !on }) }) };
@@ -668,14 +766,24 @@ hasDayNote: !calOn, dayNote: 'Your calendar is not connected, so your meetings a
 prev: () => this.goMoment(Math.max(0, s.m - 1)), fwd: () => this.goMoment(Math.min(M.length - 1, s.m + 1)),
 showWork: s.work && !cur.blocked && !cur.gated, workLabel: s.work ? 'Hide steps' : 'How I did this', toggleWork: () => this.setState({ work: !s.work }),
 text: s.text, onType: (e) => this.setState({ text: e.target.value }), onKey: (e) => { if (e.key === 'Enter' && !(e.nativeEvent && e.nativeEvent.isComposing)) this.runVoice(false); },
-suggest: [raw.q, 'Who should I call this week?', 'What does Jordan have?', 'What is left for tomorrow?'].filter((q, i, a) => a.indexOf(q) === i).slice(0, 3).map((q) => ({ q: q, ask: () => this.runVoice(false, q) })),
+suggest: [raw.q].concat(SEED.sug[s.m] || []).map((q) => ({ q: q, ask: () => this.runVoice(false, q) })),
 talk: () => this.runVoice(true), send: () => this.runVoice(false), heard: s.heard,
 vOn: !!v, vListen: v === 'listen', vHeard: v === 'heard' || v === 'work' || v === 'answer', vWork: v === 'work', vAnswer: v === 'answer', spoken: canSpeak ? 'spoken aloud' : 'answer',
 vClose: () => { this.flushVoice(); },
 listTitle: s.tab === 'grow' ? 'Grow' : 'Your work',
 listSay: s.tab === 'grow' ? 'Here\u2019s where I see room to grow, Margaret. ' + rows.filter((r) => r.canAct).length + ' drafts are ready, and I\u2019ll take you through them one at a time. Everything you send is kept on record and reviewed under your firm\u2019s rules.' : (rows.filter((r) => r.canAct).length === 1 ? 'Just 1 thing left for you. ' : rows.filter((r) => r.canAct).length ? rows.filter((r) => r.canAct).length + ' things are ready, and I\u2019ll take you through them one at a time. ' : 'You\u2019re all caught up. ') + rows.filter((r) => r.live).length + ' in progress with me or Jordan. I\u2019ll tell you when one needs you.',
 day: day, rows: rows, tools: tools, growReady: SEED.grow.filter(visible).map(late).filter((r) => r.btn && !isActed(r)).length, connLine: tools.filter((t) => t.on).length + ' of ' + tools.length + (tools.filter((t) => t.on).length === 1 ? ' is' : ' are') + ' connected.', onCount: tools.filter((t) => t.on).length, toolCount: tools.length, trust: trust,
-isHome: s.tab === 'home', isDay: s.tab === 'day', isList: s.tab === 'work' || s.tab === 'grow', isGrow: s.tab === 'grow', isSettings: s.tab === 'settings'
+isHome: s.tab === 'home', isDay: s.tab === 'day', isList: s.tab === 'work' || s.tab === 'grow', isGrow: s.tab === 'grow', isStats: s.tab === 'stats',
+statsSay: 'Here\u2019s your practice at a glance, Margaret. ' + (needYou ? needYou + ' of 7 households need a decision from you.' : 'No household is waiting on you right now.') + ' The figures under Today update as you approve things.',
+stToday: [{ n: calOn ? '5' : '\u2013', l: 'meetings today' }, { n: String(approvals), l: 'approved by you' }, { n: String(workReady + growReadyN), l: 'drafts waiting for you' }, { n: String(withJordan), l: 'to-dos with Jordan' }],
+stBook: [{ n: '$820M', l: 'looked after' }, { n: '183', l: 'households' }, { n: '4', l: 'relationships above $50M' }, { n: '7', l: 'households with something open' }],
+stHouse: house,
+stWait: [{ l: 'Renner: rollover form unsigned', v: '34 days', w: pct(34, 34), note: 'Sent Nov 12' }, { l: 'Alcott: income request', v: '26 days', w: pct(26, 34), note: 'Requested Nov 20, first payment January 2' }, { l: 'Brandvold: account transfer late', v: '13 days', w: pct(13, 34), note: 'Due Dec 3, resubmitted Dec 8' }, { l: 'Vasquez-Hale: question unanswered', v: '12 days', w: pct(12, 34), note: 'Asked Dec 4, deadline Dec 31' }],
+stAway: [{ l: 'Renner', v: '$1.8M', w: pct(1.8, 1.8), note: 'Includes a $620K old 401(k) being rolled over' }, { l: 'Alcott', v: '$1.2M', w: pct(1.2, 1.8), note: 'An account at another firm, no income plan' }, { l: 'Brandvold', v: '$1.1M', w: pct(1.1, 1.8), note: 'A pension lump sum, if they choose it' }],
+stPros: [{ l: 'Priya Raman, about $3M', v: dn(12) ? '90%' : '70%', w: dn(12) ? '90%' : '70%', note: dn(12) ? 'Wants to move forward. Paperwork is with Jordan' : 'Second-opinion meeting today at 4:30' }, { l: 'Dana Whitlock, size not known yet', v: '50%', w: '50%', note: 'Introduced by Renner. Not contacted yet' }, { l: 'The Castellano family, $5.5M', v: '35%', w: '35%', note: 'Proposal sent Dec 2. No reply in 14 days' }],
+stConc: [{ l: 'Thornbury: family business', v: '77.1%', w: '77.1%', note: 'Share of net worth. Meeting tomorrow at 10:00' }, { l: 'Abernathy: one utility stock', v: '38%', w: '38%', note: dn(10) ? 'Share of portfolio. Three-year plan agreed today' : 'Share of portfolio. Conversation today at 3:30' }],
+stOps: [{ n: '4', l: s.acted.w6 ? 'overdue forms, reminders approved' : 'overdue forms, reminders ready' }, { n: '1', l: 'transfer in progress' }, { n: dn(4) ? '1' : '0', l: 'request with compliance' }, { n: String(M.filter((x, i) => s.done[i] && x.stage === 'After the meeting').length), l: 'meetings written up' }],
+isSettings: s.tab === 'settings'
 };
 }
 }); })());
