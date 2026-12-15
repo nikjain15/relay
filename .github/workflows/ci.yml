@@ -30,7 +30,9 @@ jobs:
         run: npm test
 
   e2e:
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.56 cannot install Chromium on the ubuntu-26.04 image
+    # that ubuntu-latest now points to. Unpin after upgrading playwright-core.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
