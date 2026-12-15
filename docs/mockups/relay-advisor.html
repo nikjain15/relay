@@ -468,9 +468,7 @@ tools: [
 ['msg', 'Texts, chat and social', 'Keeps client texts on the record and drafts your replies', false]
 ]
 }; }
-state = { tab: 'home', m: 0, done: {}, loading: false, ls: 0, work: false, v: null, text: '', heard: '', open: null, acted: {}, asked: {}, visited: {}, rowWork: false, chat: [], alert: false, ans: '', ansAgent: 'Relay', on: {}, trust: { prep: 2, join: 1, notes: 1 } };
-timers = [];
-vTimers = [];
+constructor() { super(); this.state = { tab: 'home', m: 0, done: {}, loading: false, ls: 0, work: false, v: null, text: '', heard: '', open: null, acted: {}, asked: {}, visited: {}, rowWork: false, chat: [], alert: false, ans: '', ansAgent: 'Relay', on: {}, trust: { prep: 2, join: 1, notes: 1 } }; this.timers = []; this.vTimers = []; }
 icons() { return {
 home: 'M3 11l9-8 9 8M5 10v10h14V10', day: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', work: 'M4 6l2 2 3-4M4 14l2 2 3-4M12 7h8M12 15h8', grow: 'M3 17l6-6 4 4 8-8M15 7h6v6',
 sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5',
@@ -547,7 +545,7 @@ bank.forEach((b) => { if (b.skip) return; const sc = 10 * (b.n || []).filter(has
 return best ? { a: best.a, agent: best.agent } : { a: 'Sorry, I can’t find that in today’s records. Try me on a client, a meeting, or what’s waiting for you.', agent: 'Relay' };
 }
 shown(a) {
-return a.replace(/(\d+(?:\.\d+)?) million dollar /g, '$$$1M ').replace(/(\d+(?:\.\d+)?) thousand dollar /g, (m, n) => '$' + n + ',000 ').replace(/(\d+(?:\.\d+)?) million dollars/g, '$$$1M').replace(/(\d[\d,]*) dollars/g, '$$$1').replace(/hold 3 million between/g, 'hold $3M between').replace(/(?<![$\d,.])5,400 a month/g, '$5,400 a month').replace(/about the 1\.8 million they/g, 'about the $1.8M they');
+return a.replace(/(\d+(?:\.\d+)?) million dollar /g, '$$$1M ').replace(/(\d+(?:\.\d+)?) thousand dollar /g, (m, n) => '$' + n + ',000 ').replace(/(\d+(?:\.\d+)?) million dollars/g, '$$$1M').replace(/(\d[\d,]*) dollars/g, '$$$1').replace(/hold 3 million between/g, 'hold $3M between').replace(/(^|[^$\d,.])5,400 a month/g, (m, pre) => pre + '$' + '5,400 a month').replace(/about the 1\.8 million they/g, 'about the $1.8M they');
 }
 flushVoice() {
 const p = this.pending; this.pending = null; this.stopVoice();
